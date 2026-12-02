@@ -14,10 +14,7 @@ export default function Impressum() {
               <h2 className="text-xl font-semibold text-[#0B1F3A]">Angaben gemäß § 5 TMG</h2>
               <p className="mt-2">
                 ZollMetrics<br />
-                Projekt in Vorbereitung der Gesellschaftsgründung<br />
-                Adlerstraße 14<br />
-                90403 Nürnberg<br />
-                Deutschland
+                Projekt in Vorbereitung der Gesellschaftsgründung
               </p>
             </section>
 
@@ -48,9 +45,7 @@ export default function Impressum() {
             <section>
               <h2 className="text-xl font-semibold text-[#0B1F3A]">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
               <p className="mt-2">
-                Normann Frei<br />
-                Adlerstraße 14<br />
-                90403 Nürnberg
+                Normann Frei
               </p>
             </section>
 

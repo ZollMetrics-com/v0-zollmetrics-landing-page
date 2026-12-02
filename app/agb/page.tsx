@@ -14,7 +14,7 @@ export default function AGB() {
               <h2 className="text-xl font-semibold text-[#0B1F3A]">§ 1 Geltungsbereich</h2>
               <p className="mt-2">
                 Diese Allgemeinen Geschäftsbedingungen gelten für alle Leistungen von ZollMetrics
-                (Adlerstraße 14, 90403 Nürnberg) gegenüber seinen Kunden, soweit nicht ausdrücklich
+                gegenüber seinen Kunden, soweit nicht ausdrücklich
                 abweichende Vereinbarungen getroffen wurden.
               </p>
             </section>

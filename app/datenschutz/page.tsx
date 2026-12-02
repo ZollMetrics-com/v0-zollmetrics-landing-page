@@ -24,8 +24,6 @@ export default function Datenschutz() {
               </p>
               <p className="mt-2 text-sm">
                 ZollMetrics<br />
-                Adlerstraße 14<br />
-                90403 Nürnberg<br />
                 E-Mail: team@zollmetrics.com
               </p>
             </section>
