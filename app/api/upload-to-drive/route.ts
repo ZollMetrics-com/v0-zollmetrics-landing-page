@@ -6,8 +6,23 @@ interface UploadedFile {
   cdnUrl: string
 }
 
+// Formularangaben landen in einer HTML-Mail. Deshalb werden alle Eingaben maskiert.
+function esc(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
+// Nur https-Links werden als Link ausgegeben.
+function safeUrl(value: unknown): string {
+  const url = String(value ?? "")
+  return /^https:\/\/[^\s"'<>]+$/.test(url) ? url : "#"
+}
+
 function getTransporter() {
-  console.log("SMTP_USER defined:", !!process.env.SMTP_USER)
   return nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: parseInt(process.env.SMTP_PORT || "465"),
@@ -27,14 +42,14 @@ function buildEmailHtml(body: {
 }): string {
   const row = (label: string, value: string) =>
     value
-      ? `<tr><td style="padding:6px 12px;color:#64748b;font-size:13px;width:200px;vertical-align:top">${label}</td><td style="padding:6px 12px;color:#0f172a;font-size:13px">${value}</td></tr>`
+      ? `<tr><td style="padding:6px 12px;color:#64748b;font-size:13px;width:200px;vertical-align:top">${label}</td><td style="padding:6px 12px;color:#0f172a;font-size:13px">${esc(value)}</td></tr>`
       : ""
 
   const fileLinks = body.files.length
     ? body.files
         .map(
           (f) =>
-            `<li style="margin:4px 0"><a href="${f.cdnUrl}" style="color:#1E3A8A;text-decoration:underline">${f.name}</a></li>`
+            `<li style="margin:4px 0"><a href="${safeUrl(f.cdnUrl)}" style="color:#1E3A8A;text-decoration:underline">${esc(f.name)}</a></li>`
         )
         .join("")
     : "<li style='color:#64748b'>Keine Dateien</li>"
@@ -55,7 +70,7 @@ function buildEmailHtml(body: {
 
         <!-- Subject line -->
         <tr><td style="padding:24px 32px 0">
-          <h1 style="margin:0;font-size:18px;color:#0f172a">Neuer Erstcheck: ${body.unternehmen}</h1>
+          <h1 style="margin:0;font-size:18px;color:#0f172a">Neuer Erstcheck: ${esc(body.unternehmen)}</h1>
         </td></tr>
 
         <!-- Kontaktdaten -->
@@ -87,7 +102,7 @@ function buildEmailHtml(body: {
         <!-- Anmerkungen -->
         ${body.nachricht ? `<tr><td style="padding:20px 32px 0">
           <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8">Anmerkungen</p>
-          <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px 16px;color:#0f172a;font-size:13px">${body.nachricht}</div>
+          <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px 16px;color:#0f172a;font-size:13px;white-space:pre-wrap">${esc(body.nachricht)}</div>
         </td></tr>` : ""}
 
         <!-- Hochgeladene Dokumente -->
@@ -113,6 +128,9 @@ function buildEmailHtml(body: {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
+    if (!Array.isArray(body?.files) || body.files.length > 50) {
+      return NextResponse.json({ error: "Ungültige Dateiliste." }, { status: 400 })
+    }
     const {
       vorname = "", nachname = "", email, unternehmen,
       website = "", rolle = "",
@@ -135,8 +153,8 @@ export async function POST(req: NextRequest) {
     await transporter.sendMail({
       from: `"ZollMetrics Web-Formular" <${process.env.SMTP_USER}>`,
       to: process.env.COMPANY_RECEIVER_EMAIL ?? "team@zollmetrics.com",
-      replyTo: email,
-      subject: `Neuer Erstcheck: ${unternehmen} - ${date}`,
+      replyTo: /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(String(email)) ? String(email) : undefined,
+      subject: `Neuer Erstcheck: ${String(unternehmen).replace(/[\r\n]+/g, " ").slice(0, 120)} - ${date}`,
       html: buildEmailHtml({ vorname, nachname, email, unternehmen, website, rolle, importvorgaenge, importvolumen, herkunftslaender, warengruppen, zolldienstleister, letzteZollpruefung, nachricht, files }),
     })
 

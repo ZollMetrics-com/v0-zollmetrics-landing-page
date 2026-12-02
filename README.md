@@ -1,4 +1,31 @@
-# v0-zollmetrics-landing-page
+# ZollMetrics – Website
+
+Next.js-Seite für www.zollmetrics.com, gehostet bei Vercel.
+
+## Inhalte ändern
+
+- **Telefon, E-Mail, Anschrift, Gesellschafter:** `lib/site.ts`. E-Mail und Anschrift sind dort noch leer.
+  Sobald sie eingetragen sind, erscheinen sie automatisch in Fußzeile, Impressum und Datenschutzerklärung.
+- **Texte der Startseite:** `app/page.tsx` (Listen am Anfang der Datei).
+- **Beispielbericht:** `components/site/bericht.tsx`. Alle Daten darin sind erfunden.
+- **Farben und Schrift:** `app/globals.css`. Die Schriftdateien liegen in `app/fonts`.
+
+## Formular
+
+Das Formular lädt die Dateien über Uploadcare hoch und schickt die Angaben mit den Links per E-Mail
+(`app/api/upload-to-drive/route.ts`). Dafür müssen in Vercel gesetzt sein:
+`NEXT_PUBLIC_UPLOADCARE_PUBLIC_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `COMPANY_RECEIVER_EMAIL`.
+
+## Lokal starten
+
+```bash
+npm install
+npm run dev
+```
+
+---
+
+## Herkunft des Projekts (v0)
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
 

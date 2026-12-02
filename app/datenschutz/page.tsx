@@ -1,176 +1,122 @@
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import type { Metadata } from "next"
+import { Rechtsseite } from "@/components/site/rechtsseite"
+import { site, partnerList } from "@/lib/site"
+
+export const metadata: Metadata = {
+  title: "Datenschutzerklärung",
+  alternates: { canonical: "/datenschutz" },
+}
+
+function Kontakt() {
+  return (
+    <>
+      Telefon <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
+      {site.email && (
+        <>
+          {" "}oder E-Mail <a href={`mailto:${site.email}`}>{site.email}</a>
+        </>
+      )}
+    </>
+  )
+}
 
 export default function Datenschutz() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
-      <main className="flex-1 py-16 md:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h1 className="mb-8 text-3xl font-bold text-[#0B1F3A]">Datenschutzerklärung</h1>
+    <Rechtsseite titel="Datenschutzerklärung">
+      <h2>1. Wer verantwortlich ist</h2>
+      <p>
+        Verantwortlich für die Datenverarbeitung auf dieser Website ist ZollMetrics, eine Gesellschaft bürgerlichen
+        Rechts der Gesellschafter {partnerList}
+        {site.address.length > 0 && <>, {site.address.join(", ")}</>}. Sie erreichen uns per <Kontakt />.
+      </p>
 
-          <div className="prose prose-slate max-w-none space-y-6 text-slate-700">
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">1. Datenschutz auf einen Blick</h2>
-              <p className="mt-2">
-                ZollMetrics nimmt den Schutz Ihrer persönlichen Daten sehr ernst. Diese Datenschutzerklärung erläutert, welche Daten wir erfassen, wie wir diese verarbeiten und welche Rechte Sie haben.
-              </p>
-            </section>
+      <h2>2. Wenn Sie die Website aufrufen</h2>
+      <p>
+        Die Website wird bei <strong>Vercel Inc.</strong>, 440 N Barranca Ave #4133, Covina, CA 91723, USA, betrieben.
+        Beim Aufruf verarbeitet Vercel technisch notwendige Daten, zum Beispiel IP-Adresse, Zeitpunkt, aufgerufene
+        Seite und Angaben zu Browser und Gerät. Das ist nötig, um die Seite auszuliefern und sicher zu betreiben
+        (Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+      <p>
+        Für eine einfache Reichweitenmessung nutzen wir <strong>Vercel Web Analytics</strong>. Der Dienst setzt keine
+        Cookies und wertet Aufrufe nur zusammengefasst aus (Art. 6 Abs. 1 lit. f DSGVO). Die Schriften der Website
+        liefern wir selbst aus, es werden dafür keine Daten an Dritte übertragen. Cookies zu Werbe- oder
+        Trackingzwecken setzen wir nicht.
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">2. Verantwortliche Stelle</h2>
-              <p className="mt-2">
-                Verantwortliche Stelle für die Datenverarbeitung gemäß DSGVO:
-              </p>
-              <p className="mt-2 text-sm">
-                ZollMetrics<br />
-                Adlerstraße 14<br />
-                90403 Nürnberg<br />
-                E-Mail: team@zollmetrics.com
-              </p>
-            </section>
+      <h2>3. Wenn Sie einen Erstcheck anfragen</h2>
+      <p>Über das Formular verarbeiten wir:</p>
+      <ul>
+        <li>
+          <strong>Kontaktdaten:</strong> Name, geschäftliche E-Mail-Adresse, Unternehmen, auf Wunsch Website und
+          Funktion
+        </li>
+        <li>
+          <strong>Angaben zu Ihren Importen:</strong> Anzahl der Vorgänge, Warenwert, Herkunftsländer, Warengruppen,
+          auf Wunsch Zolldienstleister und letzte Zollprüfung
+        </li>
+        <li>
+          <strong>Belege, die Sie hochladen:</strong> zum Beispiel Abgabenbescheide, Handelsrechnungen, Packlisten und
+          Spediteursabrechnungen. Sie können personenbezogene Daten enthalten, etwa Namen von Ansprechpartnern
+        </li>
+      </ul>
+      <p>
+        Wir nutzen diese Daten, um den Erstcheck durchzuführen und Ihnen das Ergebnis mitzuteilen (Art. 6 Abs. 1 lit. b
+        DSGVO, vorvertragliche Maßnahmen, sowie Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die Sie im Formular
+        erteilen und jederzeit widerrufen können). Bitte laden Sie nur Belege hoch, die Sie weitergeben dürfen, und
+        für den Erstcheck nur eine Auswahl.
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">3. Art der verarbeiteten Daten</h2>
-              <p className="mt-2">Wir verarbeiten folgende Kategorien von Daten:</p>
-              <ul className="mt-3 list-inside space-y-2 text-sm">
-                <li>• <strong>Kontaktdaten:</strong> Name, E-Mail-Adresse, Telefonnummer</li>
-                <li>• <strong>Unternehmensdaten:</strong> Unternehmensname, Branche</li>
-                <li>• <strong>Geschäftsdaten:</strong> Zollbescheide, Einfuhranmeldungen, Handelsrechnungen und weitere Zolldokumente</li>
-                <li>• <strong>Nutzungsdaten:</strong> IP-Adresse, Browser-Typ, Besuchszeiten (via Analytics)</li>
-              </ul>
-            </section>
+      <h2>4. Dienstleister für Upload, Versand und Auswertung</h2>
+      <ul>
+        <li>
+          <strong>Uploadcare Inc., USA:</strong> nimmt die hochgeladenen Dateien entgegen und speichert sie. Dabei
+          fallen Dateiname, technische Angaben zur Datei, Zeitpunkt und ein Abruflink an. Der Abruflink ist nicht
+          erratbar, aber nicht zusätzlich durch ein Passwort geschützt.
+        </li>
+        <li>
+          <strong>E-Mail-Versand:</strong> Ihre Formularangaben und die Abruflinks gehen per E-Mail an uns. Dafür
+          nutzen wir den Dienst unseres E-Mail-Anbieters.
+        </li>
+        <li>
+          <strong>Auswertung:</strong> Die Belege werten wir mit eigener Software aus. Soweit wir dafür technische
+          Dienstleister einsetzen, verarbeiten sie die Daten in unserem Auftrag.
+        </li>
+      </ul>
+      <p>
+        Vercel und Uploadcare sind Anbieter aus den USA. Daten können deshalb auch außerhalb der Europäischen Union
+        verarbeitet werden. Die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission zum
+        EU-US Data Privacy Framework, soweit der Anbieter danach zertifiziert ist, sonst auf Standardvertragsklauseln.
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">4. Rechtsgrundlagen der Verarbeitung</h2>
-              <p className="mt-2">Die Verarbeitung Ihrer Daten erfolgt auf folgenden Rechtsgrundlagen:</p>
-              <ul className="mt-3 list-inside space-y-2 text-sm">
-                <li>• <strong>Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO):</strong> Verarbeitung zur Erbringung unserer Dienstleistungen</li>
-                <li>• <strong>Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO):</strong> Verarbeitung zu Zwecken der Geschäftsoptimierung und Sicherheit</li>
-                <li>• <strong>Einwilligung (Art. 6 Abs. 1 lit. a DSGVO):</strong> Für Marketing und Newsletter (nur mit Ihrer Zustimmung)</li>
-              </ul>
-            </section>
+      <h2>5. Weitergabe</h2>
+      <p>
+        Wir geben Ihre Daten und Belege nicht an Dritte weiter, außer an die genannten Dienstleister, wenn Sie es
+        ausdrücklich wünschen (zum Beispiel an Ihren Berater) oder wenn wir gesetzlich dazu verpflichtet sind.
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">5. Speicherung und Sicherheit Ihrer Daten</h2>
-              <p className="mt-2">
-                Wir setzen angemessene technische und organisatorische Maßnahmen ein, um Ihre Daten zu schützen.
-              </p>
-              <ul className="mt-2 list-inside space-y-1 text-sm">
-                <li>• Verschlüsselte Datenübertragung (SSL/TLS)</li>
-                <li>• Datenminimierung: Im Erstcheck nur ausgewählte Beispieldokumente</li>
-                <li>• Zugriffsbeschränkung auf befugte Personen</li>
-              </ul>
-              <p className="mt-3 text-sm">
-                Für die technische Bereitstellung der Website und die Entgegennahme von Dokumenten setzen
-                wir externe Dienstleister ein (siehe Abschnitte zu Uploadcare, Vercel und Supabase).
-                Dabei kann eine Verarbeitung auch außerhalb Deutschlands bzw. der EU erfolgen.
-              </p>
-              <p className="mt-3">
-                <strong>Speicherdauer:</strong> Geschäftsdaten (Zolldokumente) werden nach Abschluss des Erstchecks bzw. des Projekts gelöscht. Kontaktdaten werden für maximal 12 Monate gespeichert oder bis Sie diese Speicherung widerrufen.
-              </p>
-            </section>
+      <h2>6. Wie lange wir speichern</h2>
+      <p>
+        Belege löschen wir nach Abschluss des Erstchecks, bei einer anschließenden Zusammenarbeit nach deren Abschluss,
+        auf Ihren Wunsch auch früher. Kontaktdaten speichern wir höchstens zwölf Monate nach dem letzten Kontakt,
+        soweit keine gesetzlichen Aufbewahrungspflichten bestehen.
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">6. Weitergabe von Daten an Dritte</h2>
-              <p className="mt-2">
-                Ihre persönlichen Daten werden nicht an Dritte weitergegeben, es sei denn:
-              </p>
-              <ul className="mt-3 list-inside space-y-2 text-sm">
-                <li>• Sie haben ausdrücklich zugestimmt</li>
-                <li>• Wir sind gesetzlich verpflichtet (z.B. für Behördenauskünfte)</li>
-                <li>• Technische Dienstleister verarbeiten Daten im Auftrag (Auftragsverarbeiter nach Art. 28 DSGVO)</li>
-              </ul>
-            </section>
+      <h2>7. Ihre Rechte</h2>
+      <p>
+        Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der
+        Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine Einwilligung können Sie
+        jederzeit mit Wirkung für die Zukunft widerrufen. Dafür genügt eine Nachricht an uns: <Kontakt />.
+      </p>
+      <p>
+        Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel bei der Behörde an
+        Ihrem Wohnort oder Arbeitsort (Art. 77 DSGVO).
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">7. Dateiübermittlung über Uploadcare</h2>
-              <p className="mt-2">
-                Für die technische Entgegennahme von Testdokumenten nutzen wir Uploadcare. Dabei können
-                hochgeladene Dateien, Dateinamen, technische Metadaten, Upload-Zeitpunkte und Abruflinks
-                verarbeitet werden. Die Verarbeitung erfolgt ausschließlich zur Bearbeitung der angefragten
-                datenbasierten Voranalyse. Bitte laden Sie nur Dokumente hoch, zu deren Übermittlung Sie
-                berechtigt sind, und im Erstcheck nur ausgewählte Beispieldokumente.
-              </p>
-              <p className="mt-3 text-sm">
-                Für vollständige Projektanalysen oder größere Datenmengen kann ein gesonderter Datenraum
-                mit individuell abgestimmten Datenschutz- und Vertraulichkeitsvereinbarungen eingerichtet werden.
-              </p>
-            </section>
+      <h2>8. Änderungen</h2>
+      <p>Wir passen diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die Fassung auf dieser Seite.</p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">8. Reichweitenmessung mit Vercel Analytics</h2>
-              <p className="mt-2">
-                Zur technischen Analyse der Website-Nutzung kann Vercel Analytics eingesetzt werden. Dabei
-                werden Nutzungsdaten in aggregierter Form ausgewertet. Wir nutzen diese Daten, um die Website
-                technisch und inhaltlich zu verbessern.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">9. Datenraum / Datenbank über Supabase</h2>
-              <p className="mt-2">
-                Für bestimmte Projekt- oder Datenraumfunktionen kann Supabase eingesetzt werden. Dabei können
-                Formularangaben, Metadaten und projektbezogene Informationen verarbeitet werden.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">10. Keine Zollberatung</h2>
-              <p className="mt-2">
-                Die Verarbeitung der Dokumente dient ausschließlich einer datenbasierten Voranalyse.
-                ZollMetrics erbringt keine Rechts-, Steuer- oder Zollberatung.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">11. Ihre Rechte</h2>
-              <p className="mt-2">Sie haben folgende Rechte bezüglich Ihrer personenbezogenen Daten:</p>
-              <ul className="mt-3 list-inside space-y-2 text-sm">
-                <li>• <strong>Auskunftsrecht:</strong> Sie können erfahren, welche Daten wir über Sie speichern</li>
-                <li>• <strong>Berichtigungsrecht:</strong> Sie können fehlerhafte Daten korrigieren lassen</li>
-                <li>• <strong>Löschungsrecht (Recht auf Vergessenwerden):</strong> Sie können die Löschung Ihrer Daten verlangen (Art. 17 DSGVO)</li>
-                <li>• <strong>Widerspruchsrecht:</strong> Sie können einer Datenverarbeitung widersprechen (Art. 21 DSGVO)</li>
-                <li>• <strong>Datenportabilität:</strong> Sie können Ihre Daten in strukturierter Form erhalten</li>
-              </ul>
-              <p className="mt-3 text-sm">
-                Um diese Rechte auszuüben, kontaktieren Sie uns unter: <a href="mailto:team@zollmetrics.com" className="text-[#0B1F3A] underline">team@zollmetrics.com</a>
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">12. Kontakt zum Datenschutzbeauftragten</h2>
-              <p className="mt-2">
-                Bei Fragen zum Datenschutz erreichen Sie uns unter: <a href="mailto:team@zollmetrics.com" className="text-[#0B1F3A] underline">team@zollmetrics.com</a>
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">13. Beschwerderecht</h2>
-              <p className="mt-2">
-                Sie haben das Recht, eine Beschwerde bei einer Datenschutzaufsichtsbehörde einzureichen, wenn Sie der Ansicht sind, dass wir Ihre Rechte verletzten. Die zuständige Behörde für Bayern ist:
-              </p>
-              <p className="mt-3 text-sm">
-                Bayerisches Landesamt für Datenschutzaufsicht<br />
-                Postfach 606<br />
-                91511 Ansbach<br />
-                Telefon: +49 981 53 1300<br />
-                E-Mail: poststelle@lda.bayern.de
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">14. Änderungen dieser Datenschutzerklärung</h2>
-              <p className="mt-2">
-                Wir können diese Datenschutzerklärung jederzeit anpassen. Die aktuelle Version wird auf unserer Website veröffentlicht.
-              </p>
-            </section>
-
-            <p className="mt-8 text-sm text-slate-500">Stand: Juni 2026</p>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </div>
+      <p>Stand: {site.legalUpdated}</p>
+    </Rechtsseite>
   )
 }

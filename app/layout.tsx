@@ -1,43 +1,37 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import './globals.css'
+import type { Metadata, Viewport } from "next"
+import { Analytics } from "@vercel/analytics/next"
+import { archivo, plexMono } from "@/lib/fonts"
+import { site } from "@/lib/site"
+import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const title = "ZollMetrics – Einfuhrbelege auf zu viel gezahlten Zoll prüfen"
+const description =
+  "Wir prüfen Ihre Einfuhrbelege auf zu viel gezahlten Zoll: Warennummern, Präferenzen, Zollwerte. Erstcheck mit 3 bis 10 Belegen, kostenlos und ohne Vertrag."
 
 export const metadata: Metadata = {
-  title: 'ZollMetrics | Zollrückerstattung für den Mittelstand',
-  description: 'Datenbasierte Rechnungsprüfung und Zollrückerstattung. 100% erfolgsbasiert.',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+  metadataBase: new URL(site.url),
+  title: { default: title, template: "%s – ZollMetrics" },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "de_DE",
+    siteName: site.name,
+    url: site.url,
+    title,
+    description,
   },
+  twitter: { card: "summary_large_image", title, description },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export const viewport: Viewport = { themeColor: "#083c39" }
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="de" className={inter.variable}>
-      <body className="font-sans antialiased" style={{ backgroundColor: '#F5F4F2' }}>
+    <html lang="de" className={`${archivo.variable} ${plexMono.variable}`}>
+      <body>
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   )
