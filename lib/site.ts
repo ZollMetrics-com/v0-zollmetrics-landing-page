@@ -4,8 +4,8 @@ export const site = {
   name: "ZollMetrics",
   url: "https://www.zollmetrics.com",
 
-  phoneDisplay: "+49 176 31384856",
-  phoneHref: "+4917631384856",
+  phoneDisplay: "+49 176 23295036",
+  phoneHref: "+4917623295036",
 
   // E-Mail-Adresse erst eintragen, wenn das Postfach wirklich funktioniert.
   // Solange das Feld leer ist, zeigt die Website nur Telefon und Formular.
