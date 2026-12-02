@@ -1,67 +1,65 @@
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import type { Metadata } from "next"
+import { Rechtsseite } from "@/components/site/rechtsseite"
+import { site } from "@/lib/site"
+
+export const metadata: Metadata = {
+  title: "Impressum",
+  alternates: { canonical: "/impressum" },
+}
 
 export default function Impressum() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
-      <main className="flex-1 py-16 md:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h1 className="mb-8 text-3xl font-bold text-[#0B1F3A]">Impressum</h1>
+    <Rechtsseite titel="Impressum">
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        <strong>ZollMetrics</strong>
+        <br />
+        Gesellschaft bürgerlichen Rechts
+        {site.address.map((zeile) => (
+          <span key={zeile}>
+            <br />
+            {zeile}
+          </span>
+        ))}
+      </p>
 
-          <div className="prose prose-slate max-w-none space-y-6 text-slate-700">
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">Angaben gemäß § 5 TMG</h2>
-              <p className="mt-2">
-                ZollMetrics<br />
-                Projekt in Vorbereitung der Gesellschaftsgründung
-              </p>
-            </section>
+      <h2>Gesellschafter</h2>
+      <p>
+        {site.partners.map((name, i) => (
+          <span key={name}>
+            {i > 0 && <br />}
+            {name}
+          </span>
+        ))}
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">Anbieter / Projektverantwortliche</h2>
-              <p className="mt-2">
-                Normann Frei<br />
-                Benjamin Eisenhammer<br />
-                Tommy Dergunov
-              </p>
-            </section>
+      <h2>Kontakt</h2>
+      <p>
+        Telefon: <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
+        {site.email && (
+          <>
+            <br />
+            E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+          </>
+        )}
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">Kontakt</h2>
-              <p className="mt-2">
-                E-Mail:{" "}
-                <a href="mailto:team@zollmetrics.com" className="text-[#0B1F3A] underline hover:opacity-80">
-                  team@zollmetrics.com
-                </a>
-                <br />
-                Telefon:{" "}
-                <a href="tel:+4917631384856" className="text-[#0B1F3A] underline hover:opacity-80">
-                  +49 176 31384856
-                </a>
-              </p>
-            </section>
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>{site.responsible}</p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-              <p className="mt-2">
-                Normann Frei
-              </p>
-            </section>
+      <h2>Hinweis zur Leistung</h2>
+      <p>
+        ZollMetrics wertet Importbelege datenbasiert aus und bereitet Prüffälle auf. ZollMetrics leistet keine Rechts-,
+        Steuer- oder Zollberatung im Sinne des Steuerberatungsgesetzes oder des Rechtsdienstleistungsgesetzes, stellt
+        keine Anträge bei Zollbehörden und vertritt niemanden gegenüber Zollbehörden.
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">Haftungsausschluss</h2>
-              <p className="mt-2">
-                Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
-                Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.
-                Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten
-                nach den allgemeinen Gesetzen verantwortlich.
-              </p>
-            </section>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </div>
+      <h2>Haftung für Inhalte</h2>
+      <p>
+        Die Inhalte dieser Seiten haben wir mit Sorgfalt erstellt. Für ihre Richtigkeit, Vollständigkeit und Aktualität
+        übernehmen wir keine Gewähr. Als Diensteanbieter sind wir nach § 7 Abs. 1 DDG für eigene Inhalte auf diesen
+        Seiten nach den allgemeinen Gesetzen verantwortlich.
+      </p>
+    </Rechtsseite>
   )
 }

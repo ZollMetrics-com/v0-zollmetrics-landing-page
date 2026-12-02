@@ -1,80 +1,63 @@
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import type { Metadata } from "next"
+import { Rechtsseite } from "@/components/site/rechtsseite"
+import { site } from "@/lib/site"
+
+export const metadata: Metadata = {
+  title: "Allgemeine Geschäftsbedingungen",
+  alternates: { canonical: "/agb" },
+}
 
 export default function AGB() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar />
-      <main className="flex-1 py-16 md:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h1 className="mb-8 text-3xl font-bold text-[#0B1F3A]">Allgemeine Geschäftsbedingungen</h1>
+    <Rechtsseite titel="Allgemeine Geschäftsbedingungen">
+      <h2>§ 1 Geltungsbereich</h2>
+      <p>
+        Diese Allgemeinen Geschäftsbedingungen gelten für alle Leistungen von ZollMetrics gegenüber Unternehmen, soweit
+        nicht ausdrücklich etwas anderes vereinbart ist.
+      </p>
 
-          <div className="space-y-6 text-slate-700">
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">§ 1 Geltungsbereich</h2>
-              <p className="mt-2">
-                Diese Allgemeinen Geschäftsbedingungen gelten für alle Leistungen von ZollMetrics
-                gegenüber seinen Kunden, soweit nicht ausdrücklich
-                abweichende Vereinbarungen getroffen wurden.
-              </p>
-            </section>
+      <h2>§ 2 Leistung</h2>
+      <p>
+        ZollMetrics wertet Importbelege des Kunden datenbasiert auf Auffälligkeiten aus und bereitet Prüffälle auf.
+        Der Umfang ergibt sich aus dem jeweiligen Angebot oder der individuellen Vereinbarung.
+      </p>
+      <p>
+        ZollMetrics leistet keine Rechts-, Steuer- oder Zollberatung, stellt keine Anträge bei Zollbehörden und
+        vertritt den Kunden nicht gegenüber Zollbehörden. Ob und wie ein Erstattungsantrag gestellt wird, entscheidet
+        der Kunde mit einem dafür zugelassenen Berater, den er selbst beauftragt. Eine Erstattung sagt ZollMetrics
+        nicht zu.
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">§ 2 Leistungsgegenstand</h2>
-              <p className="mt-2">
-                ZollMetrics erbringt Dienstleistungen im Bereich der Zollrückerstattung und
-                Rechnungsprüfung. Die konkrete Leistungsbeschreibung ergibt sich aus dem jeweiligen
-                Angebot oder dem individuell geschlossenen Vertrag.
-              </p>
-            </section>
+      <h2>§ 3 Vergütung</h2>
+      <p>
+        Der Erstcheck ist kostenlos. Die Vergütung für weitergehende Leistungen wird vor deren Beginn individuell in
+        Textform vereinbart. Ist eine erfolgsabhängige Vergütung vereinbart, wird sie nur fällig, wenn der Kunde
+        tatsächlich eine Erstattung oder Gutschrift von der Zollbehörde erhält. Das Honorar eines vom Kunden
+        beauftragten Beraters ist nicht Teil der Vergütung von ZollMetrics.
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">§ 3 Vergütung</h2>
-              <p className="mt-2">
-                Die Vergütung von ZollMetrics erfolgt ausschließlich erfolgsbasiert. Eine Zahlung
-                wird nur fällig, wenn tatsächlich eine Zollrückerstattung für den Kunden erzielt
-                wird. Die genaue Vergütungsquote wird im individuellen Vertrag festgelegt.
-              </p>
-            </section>
+      <h2>§ 4 Datenschutz und Vertraulichkeit</h2>
+      <p>
+        ZollMetrics behandelt alle vom Kunden übermittelten Daten und Unterlagen vertraulich und verwendet sie nur, um
+        die vereinbarte Leistung zu erbringen. Näheres regelt die Datenschutzerklärung.
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">§ 4 Datenschutz und Vertraulichkeit</h2>
-              <p className="mt-2">
-                ZollMetrics behandelt alle vom Kunden übermittelten Daten und Unterlagen vertraulich
-                und verwendet diese ausschließlich zur Erbringung der vereinbarten Leistungen.
-                Näheres regelt die Datenschutzerklärung.
-              </p>
-            </section>
+      <h2>§ 5 Haftung</h2>
+      <p>
+        ZollMetrics haftet nur für Schäden, die auf vorsätzlichem oder grob fahrlässigem Verhalten beruhen. Die Haftung
+        für leichte Fahrlässigkeit ist ausgeschlossen, soweit das gesetzlich zulässig ist.
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">§ 5 Haftung</h2>
-              <p className="mt-2">
-                ZollMetrics haftet nur für Schäden, die auf vorsätzlichem oder grob fahrlässigem
-                Verhalten beruhen. Die Haftung für leichte Fahrlässigkeit ist – soweit gesetzlich
-                zulässig – ausgeschlossen.
-              </p>
-            </section>
+      <h2>§ 6 Anwendbares Recht und Gerichtsstand</h2>
+      <p>Es gilt deutsches Recht. Gerichtsstand ist, soweit gesetzlich zulässig, Nürnberg.</p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">§ 6 Anwendbares Recht und Gerichtsstand</h2>
-              <p className="mt-2">
-                Es gilt deutsches Recht. Gerichtsstand ist, soweit gesetzlich zulässig, Nürnberg.
-              </p>
-            </section>
+      <h2>§ 7 Änderungen</h2>
+      <p>
+        ZollMetrics kann diese Bedingungen mit Wirkung für die Zukunft ändern. Über wesentliche Änderungen werden
+        Kunden rechtzeitig informiert.
+      </p>
 
-            <section>
-              <h2 className="text-xl font-semibold text-[#0B1F3A]">§ 7 Änderungen der AGB</h2>
-              <p className="mt-2">
-                ZollMetrics behält sich vor, diese AGB jederzeit mit Wirkung für die Zukunft zu
-                ändern. Kunden werden über wesentliche Änderungen rechtzeitig informiert.
-              </p>
-            </section>
-
-            <p className="mt-8 text-sm text-slate-500">Stand: Juni 2026</p>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </div>
+      <p>Stand: {site.legalUpdated}</p>
+    </Rechtsseite>
   )
 }
