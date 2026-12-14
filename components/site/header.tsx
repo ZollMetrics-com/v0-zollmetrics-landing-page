@@ -9,7 +9,8 @@ const links = [
   { href: "/#pruefung", label: "Was wir prüfen" },
   { href: "/#ablauf", label: "Ablauf und Kosten" },
   { href: "/beispielbericht", label: "Beispielbericht" },
-  { href: "/#ueber-uns", label: "Über uns" },
+  { href: "/speditionen", label: "Für Speditionen" },
+  { href: "/wissen", label: "Wissen" },
 ]
 
 export function Header() {
@@ -22,9 +23,9 @@ export function Header() {
           <Logo />
         </Link>
 
-        <nav aria-label="Hauptnavigation" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Hauptnavigation" className="hidden items-center gap-6 xl:flex">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-[0.98rem] font-medium text-ink hover:text-petrol">
+            <Link key={l.href} href={l.href} className="whitespace-nowrap text-[0.98rem] font-medium text-ink hover:text-petrol">
               {l.label}
             </Link>
           ))}
@@ -33,7 +34,7 @@ export function Header() {
         <div className="flex items-center gap-4">
           <a
             href={`tel:${site.phoneHref}`}
-            className="hidden text-[0.95rem] font-semibold text-ink hover:text-petrol xl:block"
+            className="hidden text-[0.95rem] font-semibold text-ink hover:text-petrol 2xl:block"
             style={{ fontVariantNumeric: "tabular-nums" }}
           >
             {site.phoneDisplay}
@@ -43,7 +44,7 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="knopf knopf-rand lg:hidden"
+            className="knopf knopf-rand xl:hidden"
             aria-expanded={offen}
             aria-controls="mobilmenue"
             onClick={() => setOffen((o) => !o)}
@@ -54,7 +55,7 @@ export function Header() {
       </div>
 
       {offen && (
-        <nav id="mobilmenue" aria-label="Hauptnavigation" className="border-t border-petrol-line bg-paper lg:hidden">
+        <nav id="mobilmenue" aria-label="Hauptnavigation" className="border-t border-petrol-line bg-paper xl:hidden">
           <div className="wrap flex flex-col py-3">
             {links.map((l) => (
               <Link
