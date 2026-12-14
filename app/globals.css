@@ -182,3 +182,28 @@
   .frage[open] summary::after { content: '–'; }
   .frage p { padding-bottom: 1.25rem; max-width: 40rem; color: var(--color-ink-soft); }
 }
+
+@layer components {
+  /* Wissensseiten: Fließtext mit Zwischenüberschriften */
+  .artikel { max-width: 43rem; }
+  .artikel h2 { font-size: clamp(1.5rem, 2.6vw, 1.95rem); margin-top: 3.2rem; margin-bottom: 0.9rem; scroll-margin-top: 6rem; }
+  .artikel h3 { font-size: 1.2rem; line-height: 1.2; margin-top: 1.9rem; margin-bottom: 0.5rem; }
+  .artikel p, .artikel ul, .artikel ol { margin-bottom: 1rem; color: var(--color-ink-soft); }
+  .artikel ul { padding-left: 1.2rem; list-style: disc; }
+  .artikel ol { padding-left: 1.4rem; list-style: decimal; }
+  .artikel li { margin-bottom: 0.4rem; }
+  .artikel li::marker { color: var(--color-petrol); font-weight: 600; }
+  .artikel strong { color: var(--color-ink); font-weight: 600; }
+  .artikel a { color: var(--color-petrol); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+  .artikel a:hover { color: var(--color-petrol-deep); }
+  .artikel .beleg, .artikel .randnotiz { margin-block: 1.6rem; }
+  .artikel .beleg p, .artikel .randnotiz { color: var(--color-ink); margin-bottom: 0; }
+  .artikel .randnotiz { font-size: 0.95rem; line-height: 1.5; padding: 0.75rem 1rem; }
+
+  /* Vergleichstabelle im Beleg */
+  .vergleich { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+  .vergleich th, .vergleich td { text-align: left; vertical-align: top; padding: 0.75rem 0.9rem; border-top: 1px solid var(--color-petrol-line); }
+  .vergleich thead th { border-top: 0; background: var(--color-petrol-tint); font-stretch: 88%; font-size: 1rem; }
+  .vergleich tbody th { font-size: 0.78rem; font-weight: 600; font-stretch: 78%; color: var(--color-petrol); width: 28%; padding-top: 0.95rem; }
+  .vergleich td + td, .vergleich th + th, .vergleich th + td { border-left: 1px solid var(--color-petrol-line); }
+}

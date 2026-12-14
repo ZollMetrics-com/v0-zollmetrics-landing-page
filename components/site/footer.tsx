@@ -19,6 +19,8 @@ export function Footer() {
           <Link href="/#pruefung" className="hover:underline">Was wir prüfen</Link>
           <Link href="/#ablauf" className="hover:underline">Ablauf und Kosten</Link>
           <Link href="/beispielbericht" className="hover:underline">Beispielbericht</Link>
+          <Link href="/speditionen" className="hover:underline">Für Speditionen</Link>
+          <Link href="/wissen" className="hover:underline">Wissen</Link>
           <Link href="/#ueber-uns" className="hover:underline">Über uns</Link>
           <Link href="/#erstcheck" className="hover:underline">Erstcheck starten</Link>
         </nav>
