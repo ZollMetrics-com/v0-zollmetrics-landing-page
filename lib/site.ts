@@ -11,9 +11,8 @@ export const site = {
   // Solange das Feld leer ist, zeigt die Website nur Telefon und Formular.
   email: "",
 
-  // Anschrift, eine Zeile pro Eintrag, z. B. ["Musterstraße 1", "12345 Musterstadt"].
-  // Solange die Liste leer ist, steht im Impressum keine Anschrift.
-  address: [] as string[],
+  // Anschrift, eine Zeile pro Eintrag. Erscheint im Impressum und in der Datenschutzerklärung.
+  address: ["c/o Frei Transporte GmbH", "Daimlerstraße 7", "74252 Massenbachhausen"] as string[],
 
   partners: ["Normann Frei", "Benjamin Eisenhammer", "Tommy Dergunov"],
   responsible: "Normann Frei",
