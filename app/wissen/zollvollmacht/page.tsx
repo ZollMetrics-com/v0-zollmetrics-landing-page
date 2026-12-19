@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { wissenMeta } from "@/lib/wissen"
 import Link from "next/link"
 import { Wissensseite } from "@/components/site/wissen"
 
@@ -7,12 +7,11 @@ const titel = "Zollvollmacht: was drinstehen muss"
 const einleitung =
   "Die Zollvollmacht ist ein unscheinbares Papier. Fehlt sie oder ist sie ungenau, steht bei einer Nacherhebung die Spedition als Anmelder da und nicht ihr Kunde."
 
-export const metadata: Metadata = {
-  title: "Zollvollmacht: Inhalt, direkte und indirekte Vertretung, Aufbewahrung",
-  description:
-    "Was eine Zollvollmacht enthalten muss, warum die Art der Vertretung hineingehört, was ohne Vollmacht passiert und wie Speditionen sie ablegen sollten.",
-  alternates: { canonical: pfad },
-}
+export const metadata = wissenMeta(
+  pfad,
+  "Zollvollmacht: Inhalt, direkte und indirekte Vertretung, Aufbewahrung",
+  "Was eine Zollvollmacht enthalten muss, warum die Art der Vertretung hineingehört, was ohne Vollmacht passiert und wie Speditionen sie ablegen sollten.",
+)
 
 export default function Seite() {
   return (

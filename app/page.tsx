@@ -204,6 +204,10 @@ export default function Home() {
                 Software findet die Abweichungen. Bevor eine davon in Ihr Ergebnis kommt, hat sie einer von uns
                 angesehen.
               </p>
+              <p className="lauftext mt-5">
+                Sie möchten selbst anfangen?{" "}
+                <Link href="/wissen/zollanmeldung-einfuhr" className="verweis">Eine Einfuhr Schritt für Schritt prüfen</Link>
+              </p>
             </div>
             <div className="beleg">
               {pruefungen.map((p, i) => (
@@ -415,6 +419,11 @@ export default function Home() {
                 <p>{x.a}</p>
               </details>
             ))}
+            <p className="lauftext mt-6">
+              Mehr zur <Link href="/wissen/falsche-zolltarifnummer" className="verweis">falschen Zolltarifnummer</Link>, zur{" "}
+              <Link href="/wissen/zoll-erstattung-beantragen" className="verweis">Zollerstattung</Link> und zum{" "}
+              <Link href="/wissen" className="verweis">Vergleich von Zollsätzen</Link>.
+            </p>
           </div>
         </section>
 

@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { wissenMeta } from "@/lib/wissen"
 import Link from "next/link"
 import { Wissensseite } from "@/components/site/wissen"
 
@@ -7,12 +7,11 @@ const titel = "Verbindliche Zolltarifauskunft (vZTA) beantragen"
 const einleitung =
   "Mit einer verbindlichen Zolltarifauskunft legt der Zoll die Warennummer für eine bestimmte Ware fest. Danach gibt es über die Einreihung keinen Streit mehr, in keinem Mitgliedstaat."
 
-export const metadata: Metadata = {
-  title: "Verbindliche Zolltarifauskunft (vZTA): Antrag, Dauer, Gültigkeit",
-  description:
-    "Wie Sie eine verbindliche Zolltarifauskunft beantragen, wer zuständig ist, wie lange es dauert, was sie kostet und wann sie sich lohnt.",
-  alternates: { canonical: pfad },
-}
+export const metadata = wissenMeta(
+  pfad,
+  "Verbindliche Zolltarifauskunft (vZTA): Antrag, Dauer, Gültigkeit",
+  "Wie Sie eine verbindliche Zolltarifauskunft beantragen, wer zuständig ist, wie lange es dauert, was sie kostet und wann sie sich lohnt.",
+)
 
 export default function Seite() {
   return (

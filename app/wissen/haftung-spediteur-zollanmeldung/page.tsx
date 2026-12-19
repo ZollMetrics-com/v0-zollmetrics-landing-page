@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { wissenMeta } from "@/lib/wissen"
 import Link from "next/link"
 import { Wissensseite } from "@/components/site/wissen"
 
@@ -7,12 +7,11 @@ const titel = "Haftung des Spediteurs bei der Zollanmeldung"
 const einleitung =
   "Ob eine Spedition für Zoll und Abgaben ihres Kunden einstehen muss, entscheidet sich an einem Feld der Zollanmeldung: der Art der Vertretung. Hier steht, was direkte und indirekte Vertretung bedeuten und wie lange der Zoll Geld nachfordern kann."
 
-export const metadata: Metadata = {
-  title: "Haftung des Spediteurs bei der Zollanmeldung: direkte und indirekte Vertretung",
-  description:
-    "Wer schuldet den Zoll, wenn die Spedition anmeldet? Direkte und indirekte Vertretung nach dem Unionszollkodex, fehlende Vollmacht, Frist für die Nacherhebung.",
-  alternates: { canonical: pfad },
-}
+export const metadata = wissenMeta(
+  pfad,
+  "Haftung des Spediteurs bei der Zollanmeldung: direkte und indirekte Vertretung",
+  "Wer schuldet den Zoll, wenn die Spedition anmeldet? Direkte und indirekte Vertretung nach dem Unionszollkodex, fehlende Vollmacht, Frist für die Nacherhebung.",
+)
 
 export default function Seite() {
   return (

@@ -207,3 +207,13 @@
   .vergleich tbody th { font-size: 0.78rem; font-weight: 600; font-stretch: 78%; color: var(--color-petrol); width: 28%; padding-top: 0.95rem; }
   .vergleich td + td, .vergleich th + th, .vergleich th + td { border-left: 1px solid var(--color-petrol-line); }
 }
+
+@layer components {
+  /* Lange Fachbegriffe und Belegangaben auch auf schmalen Displays lesbar halten. */
+  .wissen { hyphens: auto; overflow-wrap: anywhere; }
+  .wissen .feldwert { hyphens: none; }
+  .wissen .artikel .vergleich { table-layout: fixed; }
+  @media (max-width: 480px) {
+    .wissen .artikel .vergleich :is(th, td) { padding: .6rem .45rem; font-size: .87rem; }
+  }
+}

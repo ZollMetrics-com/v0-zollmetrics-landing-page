@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { wissenMeta } from "@/lib/wissen"
 import Link from "next/link"
 import { Wissensseite } from "@/components/site/wissen"
 
@@ -7,12 +7,11 @@ const titel = "Falsche Zolltarifnummer: Folgen und Korrektur"
 const einleitung =
   "An der Warennummer hängen Zollsatz, Präferenz, Einfuhrbeschränkungen und Meldepflichten. Stimmt sie nicht, ist entweder zu viel oder zu wenig Zoll gezahlt worden. Beides lässt sich drei Jahre lang korrigieren, in die eine wie in die andere Richtung."
 
-export const metadata: Metadata = {
-  title: "Falsche Zolltarifnummer: Folgen, Fristen und Korrektur",
-  description:
-    "Was passiert bei einer falschen Zolltarifnummer? Erstattung bei zu viel gezahltem Zoll, Nacherhebung bei zu wenig, Fristen nach dem Unionszollkodex und wie sich Fehler vermeiden lassen.",
-  alternates: { canonical: pfad },
-}
+export const metadata = wissenMeta(
+  pfad,
+  "Falsche Zolltarifnummer: Folgen, Fristen und Korrektur",
+  "Was passiert bei einer falschen Zolltarifnummer? Erstattung bei zu viel gezahltem Zoll, Nacherhebung bei zu wenig, Fristen nach dem Unionszollkodex und wie sich Fehler vermeiden lassen.",
+)
 
 export default function Seite() {
   return (

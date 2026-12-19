@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { wissenMeta } from "@/lib/wissen"
 import Link from "next/link"
 import { Wissensseite } from "@/components/site/wissen"
 
@@ -7,12 +7,11 @@ const titel = "Nacherhebung vom Zoll: was jetzt zu tun ist"
 const einleitung =
   "Das Hauptzollamt fordert für alte Einfuhren Zoll nach. Ab jetzt laufen kurze Fristen, und die wichtigste ist nicht die für den Einspruch, sondern die für die Zahlung. Hier steht, was in welcher Reihenfolge ansteht."
 
-export const metadata: Metadata = {
-  title: "Nacherhebung vom Zoll: Fristen, Einspruch und nächste Schritte",
-  description:
-    "Nacherhebungsbescheid vom Hauptzollamt erhalten? Anhörung, zehn Tage Zahlungsfrist, ein Monat Einspruchsfrist, Aussetzung der Vollziehung und Verjährung verständlich erklärt.",
-  alternates: { canonical: pfad },
-}
+export const metadata = wissenMeta(
+  pfad,
+  "Nacherhebung vom Zoll: Fristen, Einspruch und nächste Schritte",
+  "Nacherhebungsbescheid vom Hauptzollamt erhalten? Anhörung, zehn Tage Zahlungsfrist, ein Monat Einspruchsfrist, Aussetzung der Vollziehung und Verjährung verständlich erklärt.",
+)
 
 export default function Seite() {
   return (

@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { wissenMeta } from "@/lib/wissen"
 import Link from "next/link"
 import { Wissensseite } from "@/components/site/wissen"
 
@@ -7,12 +7,11 @@ const titel = "Zu viel gezahlten Zoll zurückfordern"
 const einleitung =
   "Wer zu viel Zoll gezahlt hat, bekommt ihn nicht von allein zurück. Es braucht einen Antrag, einen der vier Gründe aus dem Unionszollkodex und die Einhaltung der Frist."
 
-export const metadata: Metadata = {
-  title: "Zoll-Erstattung beantragen: Gründe, Fristen und Antrag",
-  description:
-    "Zu viel Zoll gezahlt? Die vier Erstattungsgründe nach Art. 116 UZK, die Fristen von einem und drei Jahren, wer den Antrag stellen kann und was er enthalten muss.",
-  alternates: { canonical: pfad },
-}
+export const metadata = wissenMeta(
+  pfad,
+  "Zoll-Erstattung beantragen: Gründe, Fristen und Antrag",
+  "Zu viel Zoll gezahlt? Die vier Erstattungsgründe nach Art. 116 UZK, die Fristen von einem und drei Jahren, wer den Antrag stellen kann und was er enthalten muss.",
+)
 
 const gruende = [
   ["Zu hoch bemessener Betrag", "Der Zoll war höher als gesetzlich geschuldet, etwa wegen falscher Warennummer, zu hohem Zollwert oder nicht beantragter Präferenz.", "Art. 117", "3 Jahre"],

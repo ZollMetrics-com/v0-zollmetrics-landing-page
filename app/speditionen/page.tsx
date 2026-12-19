@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
-import { wissensseiten } from "@/components/site/wissen"
+import { seite } from "@/lib/wissen"
 import { site } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -358,13 +358,14 @@ export default function Speditionen() {
             <div>
               <h3 className="text-[1.6rem]">Zum Nachlesen</h3>
               <ul className="mt-4 border-b border-petrol-line">
-                {wissensseiten.map((w) => (
+                {(["haftung-spediteur-zollanmeldung", "zollvollmacht", "zollanmeldung-einfuhr", "zollanmeldung-korrigieren", "zollpruefung-ablauf"] as const).map(seite).map((w) => (
                   <li key={w.href} className="border-t border-petrol-line py-4">
                     <Link href={w.href} className="verweis">{w.titel}</Link>
                     <p className="mt-1 text-[0.97rem] text-ink-soft">{w.kurz}</p>
                   </li>
                 ))}
               </ul>
+              <Link href="/wissen" className="verweis mt-5 inline-block">Alle Wissensartikel</Link>
             </div>
           </div>
         </section>

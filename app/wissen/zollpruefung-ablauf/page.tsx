@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import { wissenMeta } from "@/lib/wissen"
 import Link from "next/link"
 import { Wissensseite } from "@/components/site/wissen"
 
@@ -7,12 +7,11 @@ const titel = "Zollprüfung: Ablauf und Vorbereitung"
 const einleitung =
   "Eine Zollprüfung kommt mit Ankündigung und folgt einem festen Ablauf. Wer weiß, was geprüft wird und welche Unterlagen der Prüfer sehen will, kann die Wochen davor nutzen."
 
-export const metadata: Metadata = {
-  title: "Zollprüfung: Ablauf, Unterlagen und Vorbereitung",
-  description:
-    "Wie eine Zollprüfung abläuft: Prüfungsanordnung, Prüfung vor Ort, Schlussbesprechung und Bericht. Welche Unterlagen bereitliegen müssen und wie lange sie aufzubewahren sind.",
-  alternates: { canonical: pfad },
-}
+export const metadata = wissenMeta(
+  pfad,
+  "Zollprüfung: Ablauf, Unterlagen und Vorbereitung",
+  "Wie eine Zollprüfung abläuft: Prüfungsanordnung, Prüfung vor Ort, Schlussbesprechung und Bericht. Welche Unterlagen bereitliegen müssen und wie lange sie aufzubewahren sind.",
+)
 
 export default function Seite() {
   return (

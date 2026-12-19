@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 import { site } from "@/lib/site"
-import { wissensseiten } from "@/components/site/wissen"
+import { wissensseiten } from "@/lib/wissen"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
