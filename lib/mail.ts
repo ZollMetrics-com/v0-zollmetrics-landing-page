@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer"
 import { site } from "@/lib/site"
+import { begrenzt, STUNDE } from "@/lib/schutz"
 
 // Gemeinsame Bausteine für alle Mails der Website (Erstcheck und Kontaktformular).
 //
@@ -166,6 +167,9 @@ Dies ist eine automatische Eingangsbestätigung.
 // Schickt die Bestätigung. Ein Fehler hier darf die eigentliche Anfrage nicht scheitern lassen.
 export async function sendeBestaetigung(an: unknown, art: Art) {
   if (!gueltigeMail(an)) return
+  // Dieselbe Adresse bekommt höchstens zwei Bestätigungen pro Stunde, alle zusammen höchstens 40.
+  // So lässt sich das Formular nicht benutzen, um fremde Postfächer zu fluten.
+  if (begrenzt(`bestaetigung:${an.toLowerCase()}`, 2, STUNDE) || begrenzt("bestaetigung:alle", 40, STUNDE)) return
   try {
     await transporter().sendMail({
       from: { name: "ZollMetrics", address: absender() },

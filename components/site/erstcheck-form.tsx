@@ -139,6 +139,13 @@ export function ErstcheckForm() {
         body: JSON.stringify({ ...daten, files: hochgeladen }),
       })
 
+      if (res.status === 429) {
+        setMeldung(
+          `Von Ihrem Anschluss kamen gerade sehr viele Anfragen. Bitte versuchen Sie es in einer halben Stunde noch einmal oder rufen Sie uns an: ${site.phoneDisplay}.`
+        )
+        setStatus("error")
+        return
+      }
       if (!res.ok) throw new Error("senden")
       setStatus("success")
       kopf.current?.scrollIntoView({ block: "start", behavior: "smooth" })

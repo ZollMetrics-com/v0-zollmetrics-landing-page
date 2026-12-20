@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
 import { Zollvergleich } from "@/components/site/zollvergleich"
+import { WissenSuche } from "@/components/site/wissen-suche"
 import { site } from "@/lib/site"
 import { themen, wissenMeta, wissensseiten } from "@/lib/wissen"
 
@@ -79,31 +80,12 @@ export default function Wissen() {
                 </a>
               ))}
             </nav>
-            <div className="min-w-0 space-y-16">
-              {gruppen.map((g) => (
-                <section key={g.id} id={g.id}>
-                  <h2 className="h-abschnitt mb-6 flex items-baseline gap-4">
-                    <span className="feldwert text-petrol">{g.nr}</span>
-                    {g.titel}
-                  </h2>
-                  <ul className="border-b border-petrol-line">
-                    {g.eintraege.map((w) => (
-                      <li key={w.href} className="border-t border-petrol-line">
-                        <Link className="group grid grid-cols-[1fr_auto] gap-3 py-5" href={w.href}>
-                          <div>
-                            <h3 className="h-klein group-hover:text-petrol group-hover:underline">{w.titel}</h3>
-                            <p className="mt-2 text-base text-ink-soft">{w.kurz}</p>
-                          </div>
-                          <span className="text-xl leading-6 text-petrol" aria-hidden="true">
-                            →
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
+            <WissenSuche
+              gruppen={gruppen.map((g) => ({
+                ...g,
+                eintraege: g.eintraege.map((w) => ({ href: w.href, titel: w.titel, kurz: w.kurz })),
+              }))}
+            />
           </div>
         </div>
         <section className="wrap flex flex-wrap items-center justify-between gap-8 py-16">

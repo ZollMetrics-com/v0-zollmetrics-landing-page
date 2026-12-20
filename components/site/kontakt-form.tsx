@@ -1,9 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { site } from "@/lib/site"
 
-type Status = "idle" | "sending" | "success" | "error"
+type Status = "idle" | "sending" | "success" | "error" | "zuviel"
 
 const LEER = { name: "", unternehmen: "", email: "", telefon: "", nachricht: "", firmenseite: "" }
 type Feldname = keyof typeof LEER
@@ -13,8 +13,11 @@ export function KontaktForm() {
   const [fehler, setFehler] = useState<Partial<Record<Feldname | "datenschutz", boolean>>>({})
   const [datenschutz, setDatenschutz] = useState(false)
   const [status, setStatus] = useState<Status>("idle")
+  // Zeitpunkt der ersten Eingabe. Der Server verwirft Einsendungen, die schneller kommen, als ein Mensch tippt.
+  const beginn = useRef(0)
 
   const setze = (key: Feldname) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (!beginn.current) beginn.current = Date.now()
     setDaten((p) => ({ ...p, [key]: e.target.value }))
     if (e.target.value) setFehler((p) => ({ ...p, [key]: false }))
   }
@@ -35,8 +38,9 @@ export function KontaktForm() {
       const res = await fetch("/api/kontakt", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(daten),
+        body: JSON.stringify({ ...daten, dauer: beginn.current ? Date.now() - beginn.current : 0 }),
       })
+      if (res.status === 429) { setStatus("zuviel"); return }
       if (!res.ok) throw new Error("senden")
       setStatus("success")
     } catch {
@@ -136,6 +140,13 @@ export function KontaktForm() {
         </label>
         {fehler.datenschutz && <p className="eingabe-fehler">Bitte setzen Sie das Häkchen.</p>}
       </div>
+
+      {status === "zuviel" && (
+        <p role="alert" className="border-l-[3px] border-ampel-rot bg-[#fdf3f1] px-4 py-3 text-[0.97rem] font-medium sm:col-span-2">
+          Von Ihrem Anschluss kamen gerade sehr viele Nachrichten. Bitte versuchen Sie es in einigen Minuten noch
+          einmal oder rufen Sie uns an: {site.phoneDisplay}.
+        </p>
+      )}
 
       {status === "error" && (
         <p role="alert" className="border-l-[3px] border-ampel-rot bg-[#fdf3f1] px-4 py-3 text-[0.97rem] font-medium sm:col-span-2">

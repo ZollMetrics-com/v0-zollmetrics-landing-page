@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
+import { absenderIp, begrenzt, eigeneSeite, MINUTE } from "@/lib/schutz"
 import { absender, einzeilig, empfaenger, esc, gueltigeMail, sendeBestaetigung, transporter } from "@/lib/mail"
 
 interface UploadedFile {
@@ -105,6 +106,11 @@ function buildEmailHtml(body: {
 
 export async function POST(req: NextRequest) {
   try {
+    if (!eigeneSeite(req)) return NextResponse.json({ error: "Nicht erlaubt." }, { status: 403 })
+    if (begrenzt(`erstcheck:${absenderIp(req)}`, 5, 30 * MINUTE)) {
+      return NextResponse.json({ error: "Zu viele Anfragen." }, { status: 429 })
+    }
+
     const body = await req.json()
     if (!Array.isArray(body?.files) || body.files.length > 50) {
       return NextResponse.json({ error: "Ungültige Dateiliste." }, { status: 400 })
