@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChecklisteForm } from "./checkliste-form"
 
@@ -12,7 +11,7 @@ import { ChecklisteForm } from "./checkliste-form"
 // - erscheint nicht auf Kontakt, Rechtsseiten und der Seite der Checkliste selbst
 // - wer es schließt oder die Checkliste anfordert, sieht es 30 Tage lang nicht wieder
 
-const WARTEN_MS = 6000
+const WARTEN_MS = 8000
 const RUHE_TAGE = 30
 const MERKER = "zm-checkliste-fenster"
 const OHNE_FENSTER = ["/wissen/checkliste-zollpruefung", "/kontakt", "/impressum", "/datenschutz", "/agb"]
@@ -69,17 +68,11 @@ export function ChecklisteFenster() {
           </button>
         </div>
         <p className="mt-3 text-ink-soft">
-          Unsere Checkliste zeigt auf zwei Seiten, welche Unterlagen bereitliegen sollten und welche Fristen laufen.
-          Wir schicken sie Ihnen kostenlos als PDF.
+          Holen Sie sich unsere Checkliste für die Zollprüfung. Zwei Seiten als PDF, kostenlos per E-Mail.
         </p>
         <div className="mt-5">
           <ChecklisteForm quelle="fenster" onErfolg={merken} />
         </div>
-        <p className="mt-5 border-t border-petrol-line pt-4 text-[0.93rem]">
-          <Link href="/wissen/checkliste-zollpruefung" className="verweis" onClick={schliessen}>
-            Was in der Checkliste steht
-          </Link>
-        </p>
       </div>
     </dialog>
   )
