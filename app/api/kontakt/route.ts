@@ -1,14 +1,21 @@
 import { NextRequest, NextResponse } from "next/server"
 import { absender, einzeilig, empfaenger, esc, gueltigeMail, sendeBestaetigung, transporter } from "@/lib/mail"
+import { absenderIp, begrenzt, eigeneSeite, MINUTE } from "@/lib/schutz"
 
 // Nimmt das Kontaktformular entgegen: eine Mail an ZollMetrics, eine Eingangsbestätigung an den Absender.
 
 export async function POST(req: NextRequest) {
   try {
+    if (!eigeneSeite(req)) return NextResponse.json({ error: "Nicht erlaubt." }, { status: 403 })
+    if (begrenzt(`kontakt:${absenderIp(req)}`, 5, 10 * MINUTE)) {
+      return NextResponse.json({ error: "Zu viele Anfragen." }, { status: 429 })
+    }
+
     const body = await req.json()
 
-    // Honigtopf: Menschen sehen dieses Feld nicht. Ist es gefüllt, tun wir so, als sei alles gut.
-    if (body?.firmenseite) return NextResponse.json({ success: true })
+    // Honigtopf und Zeitfalle: Menschen sehen das Feld nicht und brauchen länger als drei Sekunden.
+    // Trifft eines davon zu, tun wir so, als sei alles gut, und verschicken nichts.
+    if (body?.firmenseite || !(Number(body?.dauer) >= 3000)) return NextResponse.json({ success: true })
 
     const name = einzeilig(body?.name)
     const unternehmen = einzeilig(body?.unternehmen)

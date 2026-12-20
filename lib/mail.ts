@@ -1,5 +1,7 @@
 import nodemailer from "nodemailer"
 import { site } from "@/lib/site"
+import { begrenzt, STUNDE } from "@/lib/schutz"
+import { checklisteBase64, checklisteDateiname } from "@/lib/checkliste-pdf"
 
 // Gemeinsame Bausteine für alle Mails der Website (Erstcheck und Kontaktformular).
 //
@@ -48,9 +50,29 @@ export function transporter() {
 // und fremde Eingaben gehören nicht in eine Mail, die an eine frei eingetragene Adresse geht.
 // ---------------------------------------------------------------------------
 
-type Art = "erstcheck" | "kontakt"
+type Art = "erstcheck" | "kontakt" | "checkliste"
 
-const inhalt: Record<Art, { betreff: string; titel: string; absatz: string; schritte: string[]; schluss: string }> = {
+type Inhalt = {
+  betreff: string; titel: string; absatz: string; schritte: string[]; schluss: string
+  liste?: string // Überschrift über den Schritten
+  fuss?: string // letzte Zeile der Mail
+}
+
+const inhalt: Record<Art, Inhalt> = {
+  checkliste: {
+    betreff: "Ihre Checkliste zur Zollprüfung – ZollMetrics",
+    titel: "Ihre Checkliste zur Zollprüfung",
+    absatz: "im Anhang finden Sie die Checkliste als PDF, zwei Seiten zum Ausdrucken und Abhaken.",
+    liste: "So nutzen Sie die Liste",
+    schritte: [
+      "Gehen Sie die Punkte durch und haken Sie ab, was vorliegt.",
+      "Suchen Sie die gelb markierten Belege zu einigen Sendungen heraus.",
+      "Laden Sie 3 bis 10 davon im Erstcheck hoch. Wir sehen sie für Sie durch.",
+    ],
+    schluss: "Der Erstcheck ist kostenlos und verpflichtet Sie zu nichts.",
+    fuss:
+      "Sie erhalten diese E-Mail, weil die Checkliste auf zollmetrics.com für diese Adresse angefordert wurde. Waren Sie das nicht, können Sie die Nachricht ignorieren.",
+  },
   erstcheck: {
     betreff: "Ihr Erstcheck ist bei uns eingegangen – ZollMetrics",
     titel: "Ihre Belege sind angekommen",
@@ -88,7 +110,7 @@ export function bestaetigung(art: Art): { subject: string; text: string; html: s
     "",
     c.absatz,
     "",
-    "So geht es weiter:",
+    `${c.liste ?? "So geht es weiter"}:`,
     ...c.schritte.map((s, i) => `${i + 1}. ${s}`),
     "",
     c.schluss,
@@ -105,7 +127,7 @@ export function bestaetigung(art: Art): { subject: string; text: string; html: s
     web,
     "",
     HINWEIS,
-    "Dies ist eine automatische Eingangsbestätigung.",
+    c.fuss ?? "Dies ist eine automatische Eingangsbestätigung.",
   ].join("\n")
 
   const F = "font-family:Arial,Helvetica,sans-serif;"
@@ -135,7 +157,7 @@ export function bestaetigung(art: Art): { subject: string; text: string; html: s
 <h1 style="margin:0 0 18px 0;${F}font-size:24px;line-height:31px;font-weight:bold;color:#083c39;">${esc(c.titel)}</h1>
 <p style="margin:0 0 14px 0;${zeile}">Guten Tag,</p>
 <p style="margin:0 0 22px 0;${zeile}">${esc(c.absatz)}</p>
-<p style="margin:0 0 8px 0;${zeile}font-weight:bold;">So geht es weiter</p>
+<p style="margin:0 0 8px 0;${zeile}font-weight:bold;">${esc(c.liste ?? "So geht es weiter")}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px 0;">${schritte}</table>
 <p style="margin:0 0 24px 0;${zeile}">${esc(c.schluss)}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 26px 0;">
@@ -152,7 +174,7 @@ ${esc(adresse)}<br>
 ${esc(gesellschafter)}<br>
 <a href="${esc(site.url)}" style="color:#0e5e57;">${esc(web)}</a><br><br>
 ${esc(HINWEIS)}<br>
-Dies ist eine automatische Eingangsbestätigung.
+${esc(c.fuss ?? "Dies ist eine automatische Eingangsbestätigung.")}
 </td></tr>
 </table>
 </td></tr>
@@ -166,6 +188,9 @@ Dies ist eine automatische Eingangsbestätigung.
 // Schickt die Bestätigung. Ein Fehler hier darf die eigentliche Anfrage nicht scheitern lassen.
 export async function sendeBestaetigung(an: unknown, art: Art) {
   if (!gueltigeMail(an)) return
+  // Dieselbe Adresse bekommt höchstens zwei Bestätigungen pro Stunde, alle zusammen höchstens 40.
+  // So lässt sich das Formular nicht benutzen, um fremde Postfächer zu fluten.
+  if (begrenzt(`bestaetigung:${an.toLowerCase()}`, 2, STUNDE) || begrenzt("bestaetigung:alle", 40, STUNDE)) return
   try {
     await transporter().sendMail({
       from: { name: "ZollMetrics", address: absender() },
@@ -177,4 +202,21 @@ export async function sendeBestaetigung(an: unknown, art: Art) {
   } catch (error) {
     console.error(`Eingangsbestätigung (${art}) fehlgeschlagen:`, error instanceof Error ? error.message : error)
   }
+}
+
+// Schickt die Checkliste als PDF. Anders als die Eingangsbestätigung ist das hier die eigentliche
+// Leistung: Der Aufrufer erfährt, ob die Begrenzung gegriffen hat, und Fehler beim Versand werden weitergereicht.
+export async function sendeCheckliste(an: string): Promise<"gesendet" | "begrenzt"> {
+  if (begrenzt(`checkliste:${an.toLowerCase()}`, 2, STUNDE) || begrenzt("checkliste:alle", 60, STUNDE)) return "begrenzt"
+  await transporter().sendMail({
+    from: { name: "ZollMetrics", address: absender() },
+    to: an,
+    replyTo: site.email || absender(),
+    ...bestaetigung("checkliste"),
+    attachments: [
+      { filename: checklisteDateiname, content: Buffer.from(checklisteBase64, "base64"), contentType: "application/pdf" },
+    ],
+    headers: { "Auto-Submitted": "auto-generated" },
+  })
+  return "gesendet"
 }

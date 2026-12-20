@@ -78,6 +78,17 @@ export default function Datenschutz() {
         Nach dem Absenden eines Formulars erhalten Sie eine automatische Eingangsbestätigung an die angegebene
         E-Mail-Adresse. Sie enthält keine Ihrer Angaben.
       </p>
+      <p>
+        <strong>Checkliste Zollprüfung:</strong> Wenn Sie die Checkliste anfordern, nutzen wir Ihre E-Mail-Adresse,
+        um Ihnen die PDF zu schicken (Art. 6 Abs. 1 lit. b DSGVO). Zu anderen Zwecken schreiben wir Sie nur an, wenn
+        Sie dort zusätzlich das Häkchen zur Kontaktaufnahme gesetzt haben (Art. 6 Abs. 1 lit. a DSGVO). Diese
+        Einwilligung können Sie jederzeit widerrufen, eine kurze Nachricht an uns genügt.
+      </p>
+      <p>
+        Das Fenster, das die Checkliste anbietet, merkt sich im Speicher Ihres Browsers für 30 Tage, dass Sie es
+        geschlossen oder genutzt haben, damit es nicht bei jedem Seitenaufruf erneut erscheint. Gespeichert wird nur
+        ein Zeitpunkt, keine Angabe zu Ihrer Person. Es findet keine Auswertung statt.
+      </p>
 
       <h2>5. Dienstleister für Upload, Versand und Auswertung</h2>
       <ul>
