@@ -67,7 +67,19 @@ export default function Datenschutz() {
         für den Erstcheck nur eine Auswahl.
       </p>
 
-      <h2>4. Dienstleister für Upload, Versand und Auswertung</h2>
+      <h2>4. Wenn Sie uns schreiben</h2>
+      <p>
+        Wenn Sie das Kontaktformular nutzen oder uns eine E-Mail schicken, verarbeiten wir Ihre Angaben, um Ihre
+        Anfrage zu beantworten: Name, E-Mail-Adresse, Ihre Nachricht und, wenn Sie sie angeben, Unternehmen und
+        Telefonnummer (Art. 6 Abs. 1 lit. b DSGVO, vorvertragliche Maßnahmen, sonst Art. 6 Abs. 1 lit. f DSGVO, unser
+        Interesse an der Beantwortung von Anfragen).
+      </p>
+      <p>
+        Nach dem Absenden eines Formulars erhalten Sie eine automatische Eingangsbestätigung an die angegebene
+        E-Mail-Adresse. Sie enthält keine Ihrer Angaben.
+      </p>
+
+      <h2>5. Dienstleister für Upload, Versand und Auswertung</h2>
       <ul>
         <li>
           <strong>Uploadcare Inc., USA:</strong> nimmt die hochgeladenen Dateien entgegen und speichert sie. Dabei
@@ -75,8 +87,9 @@ export default function Datenschutz() {
           erratbar, aber nicht zusätzlich durch ein Passwort geschützt.
         </li>
         <li>
-          <strong>E-Mail-Versand:</strong> Ihre Formularangaben und die Abruflinks gehen per E-Mail an uns. Dafür
-          nutzen wir den Dienst unseres E-Mail-Anbieters.
+          <strong>E-Mail:</strong> Ihre Formularangaben und die Abruflinks gehen per E-Mail an uns, die
+          Eingangsbestätigung geht an Sie. Unser Postfach liegt bei <strong>Zoho Mail</strong> (Zoho Corporation
+          B.V., Niederlande) in Rechenzentren in der Europäischen Union.
         </li>
         <li>
           <strong>Auswertung:</strong> Die Belege werten wir mit eigener Software aus. Soweit wir dafür technische
@@ -89,20 +102,20 @@ export default function Datenschutz() {
         EU-US Data Privacy Framework, soweit der Anbieter danach zertifiziert ist, sonst auf Standardvertragsklauseln.
       </p>
 
-      <h2>5. Weitergabe</h2>
+      <h2>6. Weitergabe</h2>
       <p>
         Wir geben Ihre Daten und Belege nicht an Dritte weiter, außer an die genannten Dienstleister, wenn Sie es
         ausdrücklich wünschen (zum Beispiel an Ihren Berater) oder wenn wir gesetzlich dazu verpflichtet sind.
       </p>
 
-      <h2>6. Wie lange wir speichern</h2>
+      <h2>7. Wie lange wir speichern</h2>
       <p>
         Belege löschen wir nach Abschluss des Erstchecks, bei einer anschließenden Zusammenarbeit nach deren Abschluss,
         auf Ihren Wunsch auch früher. Kontaktdaten speichern wir höchstens zwölf Monate nach dem letzten Kontakt,
         soweit keine gesetzlichen Aufbewahrungspflichten bestehen.
       </p>
 
-      <h2>7. Ihre Rechte</h2>
+      <h2>8. Ihre Rechte</h2>
       <p>
         Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der
         Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine Einwilligung können Sie
@@ -113,7 +126,7 @@ export default function Datenschutz() {
         Ihrem Wohnort oder Arbeitsort (Art. 77 DSGVO).
       </p>
 
-      <h2>8. Änderungen</h2>
+      <h2>9. Änderungen</h2>
       <p>Wir passen diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die Fassung auf dieser Seite.</p>
 
       <p>Stand: {site.legalUpdated}</p>

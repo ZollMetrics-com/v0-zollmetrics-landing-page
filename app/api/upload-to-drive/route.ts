@@ -1,37 +1,15 @@
 import { NextRequest, NextResponse } from "next/server"
-import nodemailer from "nodemailer"
+import { absender, einzeilig, empfaenger, esc, gueltigeMail, sendeBestaetigung, transporter } from "@/lib/mail"
 
 interface UploadedFile {
   name: string
   cdnUrl: string
 }
 
-// Formularangaben landen in einer HTML-Mail. Deshalb werden alle Eingaben maskiert.
-function esc(value: unknown): string {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;")
-}
-
 // Nur https-Links werden als Link ausgegeben.
 function safeUrl(value: unknown): string {
   const url = String(value ?? "")
   return /^https:\/\/[^\s"'<>]+$/.test(url) ? url : "#"
-}
-
-function getTransporter() {
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: parseInt(process.env.SMTP_PORT || "465"),
-    secure: true,
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASSWORD,
-    },
-  })
 }
 
 function buildEmailHtml(body: {
@@ -148,15 +126,17 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const transporter = getTransporter()
     const date = new Date().toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })
-    await transporter.sendMail({
-      from: `"ZollMetrics Web-Formular" <${process.env.SMTP_USER}>`,
-      to: process.env.COMPANY_RECEIVER_EMAIL ?? "team@zollmetrics.com",
-      replyTo: /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(String(email)) ? String(email) : undefined,
-      subject: `Neuer Erstcheck: ${String(unternehmen).replace(/[\r\n]+/g, " ").slice(0, 120)} - ${date}`,
+    await transporter().sendMail({
+      from: { name: "ZollMetrics Web-Formular", address: absender() },
+      to: empfaenger(),
+      replyTo: gueltigeMail(email) ? email : undefined,
+      subject: `Neuer Erstcheck: ${einzeilig(unternehmen)} - ${date}`,
       html: buildEmailHtml({ vorname, nachname, email, unternehmen, website, rolle, importvorgaenge, importvolumen, herkunftslaender, warengruppen, zolldienstleister, letzteZollpruefung, nachricht, files }),
     })
+
+    // Erst wenn die Anfrage bei uns ist, bekommt der Absender seine Eingangsbestätigung.
+    await sendeBestaetigung(email, "erstcheck")
 
     return NextResponse.json({ success: true })
   } catch (err) {

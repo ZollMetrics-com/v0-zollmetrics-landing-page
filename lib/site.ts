@@ -7,9 +7,8 @@ export const site = {
   phoneDisplay: "+49 176 23295036",
   phoneHref: "+4917623295036",
 
-  // E-Mail-Adresse erst eintragen, wenn das Postfach wirklich funktioniert.
-  // Solange das Feld leer ist, zeigt die Website nur Telefon und Formular.
-  email: "",
+  // Erscheint in Impressum, Datenschutzerklärung, Fußzeile und in den automatischen Mails.
+  email: "contact@zollmetrics.com",
 
   // Anschrift, eine Zeile pro Eintrag. Erscheint im Impressum und in der Datenschutzerklärung.
   address: ["c/o Frei Transporte GmbH", "Daimlerstraße 7", "74252 Massenbachhausen"] as string[],
