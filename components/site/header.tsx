@@ -11,6 +11,7 @@ const links = [
   { href: "/beispielbericht", label: "Beispielbericht" },
   { href: "/speditionen", label: "Für Speditionen" },
   { href: "/wissen", label: "Wissen" },
+  { href: "/kontakt", label: "Kontakt" },
 ]
 
 export function Header() {

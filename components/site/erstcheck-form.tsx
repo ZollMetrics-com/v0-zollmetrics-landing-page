@@ -156,7 +156,8 @@ export function ErstcheckForm() {
         <h3 className="h-abschnitt">Ihre Belege sind angekommen.</h3>
         <p className="lauftext mt-4">
           Wir prüfen sie und melden uns in der Regel innerhalb von zwei Werktagen bei{" "}
-          <strong>{daten.email}</strong>. Das Ergebnis bekommen Sie schriftlich.
+          <strong>{daten.email}</strong>. Das Ergebnis bekommen Sie schriftlich. Eine Eingangsbestätigung ist per
+          E-Mail an Sie unterwegs.
         </p>
         <button
           type="button"
