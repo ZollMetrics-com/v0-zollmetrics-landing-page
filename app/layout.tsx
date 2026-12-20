@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Analytics } from "@vercel/analytics/next"
 import { archivo, plexMono } from "@/lib/fonts"
 import { site } from "@/lib/site"
+import { ChecklisteFenster } from "@/components/site/checkliste-fenster"
 import "./globals.css"
 
 const title = "ZollMetrics – Einfuhrbelege auf zu viel gezahlten Zoll prüfen"
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="de" className={`${archivo.variable} ${plexMono.variable}`}>
       <body>
         {children}
+        <ChecklisteFenster />
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>

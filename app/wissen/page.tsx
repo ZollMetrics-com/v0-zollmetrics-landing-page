@@ -79,6 +79,13 @@ export default function Wissen() {
                   {g.titel}
                 </a>
               ))}
+              <Link
+                href="/wissen/checkliste-zollpruefung"
+                className="mt-2 block border-l-[4px] border-marker bg-marker-soft px-4 py-3.5 hover:bg-marker"
+              >
+                <span className="block font-bold" style={{ fontStretch: "88%" }}>Checkliste Zollprüfung</span>
+                <span className="mt-0.5 block text-[0.93rem]">Zwei Seiten als PDF, kostenlos per E-Mail</span>
+              </Link>
             </nav>
             <WissenSuche
               gruppen={gruppen.map((g) => ({
