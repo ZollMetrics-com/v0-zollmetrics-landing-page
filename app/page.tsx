@@ -147,6 +147,17 @@ export default function Home() {
     <>
       <Header />
       <main>
+        {/* Hinweis auf den Warennummern-Check. Kann weg, wenn das Thema 2027 durch ist. */}
+        <Link
+          href="/warennummern-check-2027"
+          className="group block border-b border-marker bg-marker-soft text-ink hover:bg-marker focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
+        >
+          <span className="wrap flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-3 text-[0.98rem]">
+            <span className="font-bold" style={{ fontStretch: "88%" }}>Neu: Warennummern-Check 2027</span>
+            <span>Sind Ihre Zolltarifnummern 2027 noch gültig?</span>
+            <span className="font-semibold underline decoration-[1.5px] underline-offset-[0.2em]">Jetzt kostenlos prüfen</span>
+          </span>
+        </Link>
         {/* Kopf */}
         <section className="wrap grid items-center gap-12 pt-12 pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pt-20 lg:pb-24">
           <div>

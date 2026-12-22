@@ -10,6 +10,7 @@ const links = [
   { href: "/#ablauf", label: "Ablauf und Kosten" },
   { href: "/beispielbericht", label: "Beispielbericht" },
   { href: "/speditionen", label: "Für Speditionen" },
+  { href: "/warennummern-check-2027", label: "Warennummern-Check" },
   { href: "/wissen", label: "Wissen" },
   { href: "/kontakt", label: "Kontakt" },
 ]
@@ -24,9 +25,9 @@ export function Header() {
           <Logo />
         </Link>
 
-        <nav aria-label="Hauptnavigation" className="hidden items-center gap-6 xl:flex">
+        <nav aria-label="Hauptnavigation" className="hidden items-center gap-4 xl:flex 2xl:gap-6">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="whitespace-nowrap text-[0.98rem] font-medium text-ink hover:text-petrol">
+            <Link key={l.href} href={l.href} className="whitespace-nowrap text-[0.95rem] font-medium text-ink hover:text-petrol 2xl:text-[0.98rem]">
               {l.label}
             </Link>
           ))}
@@ -40,7 +41,7 @@ export function Header() {
           >
             {site.phoneDisplay}
           </a>
-          <Link href="/#erstcheck" className="knopf knopf-haupt hidden sm:inline-flex" onClick={() => setOffen(false)}>
+          <Link href="/#erstcheck" className="knopf knopf-haupt hidden whitespace-nowrap sm:inline-flex" onClick={() => setOffen(false)}>
             Erstcheck starten
           </Link>
           <button
