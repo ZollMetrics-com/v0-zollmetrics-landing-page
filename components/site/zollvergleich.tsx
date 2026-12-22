@@ -42,13 +42,24 @@ const felder = [
   },
 ]
 
-export function Zollvergleich() {
+const JAHR_MAX = 999_999_999_999
+
+// mitJahreswert blendet das freiwillige Feld „Zollwert pro Jahr“ ein und rechnet die Differenz hoch.
+export function Zollvergleich({ mitJahreswert = false }: { mitJahreswert?: boolean }) {
   const [werte, setzen] = useState(() => felder.map((f) => f.beispiel))
+  const [jahrText, setzeJahr] = useState("")
   const [wert, satz, vergleich] = felder.map((f, i) => hundertstel(werte[i], f.max))
   const differenz =
     wert === null || satz === null || vergleich === null
       ? null
       : (zollInCent(wert, satz) - zollInCent(wert, vergleich)) / 100
+  const jahr = jahrText.trim() === "" ? null : hundertstel(jahrText, JAHR_MAX)
+  const jahrFalsch = jahrText.trim() !== "" && jahr === null
+  const proJahr =
+    jahr === null || satz === null || vergleich === null
+      ? null
+      : (zollInCent(jahr, satz) - zollInCent(jahr, vergleich)) / 100
+  const richtung = (d: number) => (d === 0 ? "kein Unterschied" : d > 0 ? "weniger" : "mehr")
 
   return (
     <fieldset className="beleg min-w-0">
@@ -89,6 +100,36 @@ export function Zollvergleich() {
           </div>
         )
       })}
+      {mitJahreswert && (
+        <div className="border-t border-petrol-line px-5 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label className="text-[0.96rem] font-semibold" htmlFor="jahreswert">
+              Zollwert pro Jahr in € <span className="font-normal text-ink-soft">(freiwillig)</span>
+            </label>
+            <input
+              id="jahreswert"
+              inputMode="decimal"
+              autoComplete="off"
+              maxLength={18}
+              placeholder="z. B. 600.000"
+              className="eingabe min-h-10 w-full sm:w-36 text-right font-mono"
+              value={jahrText}
+              aria-invalid={jahrFalsch}
+              aria-describedby={jahrFalsch ? "jahreswert-fehler" : "jahreswert-hinweis"}
+              onChange={(e) => setzeJahr(e.target.value)}
+            />
+          </div>
+          {jahrFalsch ? (
+            <div id="jahreswert-fehler" className="eingabe-fehler">
+              Zollwert pro Jahr als Betrag in Euro eingeben, z. B. 600.000.
+            </div>
+          ) : (
+            <div id="jahreswert-hinweis" className="eingabe-hinweis">
+              Der Wert aller Einfuhren dieser Ware in einem Jahr.
+            </div>
+          )}
+        </div>
+      )}
       <div className="border-t border-petrol-line px-5 py-4">
         <output className="flex flex-wrap items-baseline justify-between gap-2" aria-live="polite">
           <span className="font-semibold">
@@ -104,6 +145,25 @@ export function Zollvergleich() {
             {differenz === null ? "–" : euro.format(Math.abs(differenz))}
           </strong>
         </output>
+        {mitJahreswert && proJahr !== null && (
+          <dl className="mt-3 border-t border-petrol-line pt-3" aria-live="polite">
+            {[
+              ["Differenz pro Jahr", proJahr],
+              ["Differenz über drei Jahre", proJahr * 3],
+            ].map(([name, d]) => (
+              <div key={name as string} className="flex flex-wrap items-baseline justify-between gap-2 py-1">
+                <dt className="font-semibold">{name}</dt>
+                <dd className="ml-auto font-mono text-lg font-semibold">
+                  <span className="sr-only">beim Vergleichssatz {richtung(d as number)}: </span>
+                  {euro.format(Math.abs(d as number))}
+                </dd>
+              </div>
+            ))}
+            <div className="mt-2 text-sm font-semibold">
+              Rechenbeispiel. Angenommen sind derselbe Zollwert und dieselben Sätze in jedem der drei Jahre.
+            </div>
+          </dl>
+        )}
         <div className="mt-3 text-sm text-ink-soft">
           Fiktive Vorgabewerte. Nur Wertzoll bei gleichem Zollwert. Die Differenz sagt nichts über einen
           Erstattungsanspruch aus.
