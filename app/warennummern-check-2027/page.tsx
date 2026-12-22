@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
+import { ChecklisteFenster } from "@/components/site/checkliste-fenster"
 import { WarennummernCheck } from "@/components/site/warennummern-check"
 import { Zollvergleich } from "@/components/site/zollvergleich"
 import { quellen } from "@/lib/quellen"
@@ -35,10 +36,10 @@ const fragen = [
   },
   {
     f: "Was ist der Unterschied zwischen der 8-stelligen Warennummer und der 11-stelligen Zolltarifnummer?",
-    a: "Die Warennummer hat acht Stellen. Sie wird bei der Ausfuhr und in der Statistik verwendet. Die Zolltarifnummer für die Einfuhr hat elf Stellen. Die ersten acht Stellen sind die Warennummer, die letzten drei unterteilen sie weiter. Dieser Check prüft nur die ersten acht Stellen. Ob sich bei Ihrer Ware die Stellen neun bis elf geändert haben, sehen Sie im Elektronischen Zolltarif des deutschen Zolls.",
+    a: "Die Warennummer hat acht Stellen. Sie wird bei der Ausfuhr und in der Statistik verwendet. Die Zolltarifnummer für die Einfuhr hat elf Stellen. Die ersten acht Stellen sind die Warennummer, die letzten drei unterteilen sie weiter. Der Check akzeptiert 8, 10 oder 11 Stellen und prüft nur die ersten acht Stellen. Ob sich bei Ihrer Ware die Stellen neun bis elf geändert haben, sehen Sie im Elektronischen Zolltarif des deutschen Zolls.",
   },
   {
-    f: "Was tun bei einer geänderten Nummer?",
+    f: "Was tun, wenn eine Warennummer ab 2027 entfällt?",
     a: "Tragen Sie die neue Nummer in Ihre Stammdaten ein, bevor Sie 2027 die erste Sendung anmelden. Gibt es mehrere Nachfolger, muss die Ware neu eingereiht werden. Welche Nummer passt, hängt von der Ware ab. Geben Sie auch Ihrem Spediteur oder Zollagenten Bescheid. Wenn Sie unsicher sind, fragen Sie einen zugelassenen Berater oder beantragen Sie eine verbindliche Zolltarifauskunft. Eine geänderte Nummer bedeutet nicht, dass Sie bisher zu viel Zoll gezahlt haben.",
   },
   {
@@ -76,6 +77,7 @@ export default function Seite() {
 
         <section aria-label="Warennummern prüfen" className="wrap pb-16 lg:pb-24">
           <WarennummernCheck />
+          <ChecklisteFenster imCheck />
           <noscript>
             <p className="randnotiz mt-4 px-4 py-3">Für die Prüfung muss JavaScript in Ihrem Browser eingeschaltet sein.</p>
           </noscript>
