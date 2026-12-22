@@ -5,6 +5,7 @@ import {
   MAX_NUMMERN,
   alsCsv,
   gliedere,
+  kuerzungHinweis,
   pruefe,
   statusName,
   zerlege,
@@ -19,6 +20,7 @@ let geladen: Promise<Verzeichnis> | null = null
 function verzeichnis(): Promise<Verzeichnis> {
   geladen ??= import("@/lib/warennummern-2027.json").then((m) => ({
     gueltig: new Set(m.default.gueltig),
+    neu: new Set(m.default.neu),
     aenderungen: m.default.aenderungen as Record<string, string[]>,
   }))
   geladen.catch(() => (geladen = null))
@@ -30,7 +32,9 @@ const zahl = new Intl.NumberFormat("de-DE")
 const kennzahlen: { schluessel: Status | "geprueft"; name: string }[] = [
   { schluessel: "geprueft", name: "geprüft" },
   { schluessel: "unveraendert", name: "unverändert" },
-  { schluessel: "geaendert", name: "geändert" },
+  { schluessel: "entfaellt", name: statusName.entfaellt },
+  { schluessel: "neu", name: statusName.neu },
+  { schluessel: "geaendert", name: statusName.geaendert },
   { schluessel: "ungueltig", name: "ungültiges Format" },
   { schluessel: "unbekannt", name: "nicht im Verzeichnis 2027" },
 ]
@@ -111,7 +115,7 @@ export function WarennummernCheck() {
         />
         <div className="mt-1.5 flex flex-wrap justify-between gap-x-6 gap-y-1">
           <p id="wn-hinweis" className="eingabe-hinweis mt-0">
-            Eine Nummer pro Zeile, 8 bis 11 Stellen. Punkte und Leerzeichen sind erlaubt. Höchstens{" "}
+            Eine Nummer pro Zeile, 8, 10 oder 11 Stellen. Punkte und Leerzeichen sind erlaubt. Höchstens{" "}
             {zahl.format(MAX_NUMMERN)} Nummern.
           </p>
           <p id="wn-zaehler" className="eingabe-hinweis mt-0 font-mono" aria-live="polite">
@@ -148,15 +152,19 @@ export function WarennummernCheck() {
             Ergebnis
           </h2>
 
-          <dl className="mt-6 grid grid-cols-2 border-l border-t border-petrol-line bg-white sm:grid-cols-3 lg:grid-cols-5">
-            {kennzahlen.map((k) => (
+          {ergebnis.gekuerzt && (
+            <p className="randnotiz mt-5 px-4 py-3 text-[0.95rem]">{kuerzungHinweis}</p>
+          )}
+
+          <dl className="mt-6 grid grid-cols-2 border-l border-t border-petrol-line bg-white sm:grid-cols-3 lg:grid-cols-6">
+            {kennzahlen.filter((k) => k.schluessel !== "geaendert" || ergebnis.zahlen.geaendert > 0).map((k) => (
               <div key={k.schluessel} className="flex flex-col-reverse border-b border-r border-petrol-line px-4 py-3.5">
                 <dt className="text-[0.92rem] font-semibold text-ink-soft" style={{ fontStretch: "88%" }}>
                   {k.name}
                 </dt>
                 <dd className="font-mono text-[1.7rem] font-semibold leading-tight">
-                  {k.schluessel === "geaendert" && ergebnis.zahlen.geaendert > 0 ? (
-                    <span className="marker">{zahl.format(ergebnis.zahlen.geaendert)}</span>
+                  {(k.schluessel === "entfaellt" || k.schluessel === "geaendert") && ergebnis.zahlen[k.schluessel] > 0 ? (
+                    <span className="marker">{zahl.format(ergebnis.zahlen[k.schluessel])}</span>
                   ) : (
                     zahl.format(ergebnis.zahlen[k.schluessel])
                   )}
@@ -177,8 +185,8 @@ export function WarennummernCheck() {
             <strong>
               Eine geänderte Nummer bedeutet nicht, dass Sie zu viel Zoll gezahlt haben.
             </strong>{" "}
-            Sie bedeutet nur: Die alte Nummer gilt ab dem 1. Januar 2027 nicht mehr oder hat einen anderen Inhalt.
-            Geprüft werden die ersten acht Stellen.
+            Bei „Entfällt ab 2027“ prüfen Sie bitte die angegebenen Nachfolger. „Neu ab 2027“ kennzeichnet
+            Nummern, die zum 1. Januar 2027 hinzukommen.
           </p>
 
           <div
@@ -189,11 +197,11 @@ export function WarennummernCheck() {
           >
             <table className="vergleich min-w-[44rem]">
               <caption id="wn-tabelle" className="sr-only">
-                Ergebnis je Nummer. Geänderte Nummern stehen oben.
+                Ergebnis je Nummer. Entfallende Nummern stehen oben.
               </caption>
               <thead>
                 <tr>
-                  <th scope="col">Alte Nummer</th>
+                  <th scope="col">Warennummer</th>
                   <th scope="col">Status</th>
                   <th scope="col">Nachfolgenummer(n) 2027</th>
                   <th scope="col">Hinweis</th>
@@ -209,7 +217,7 @@ export function WarennummernCheck() {
                       )}
                     </td>
                     <td className="font-semibold">
-                      {z.status === "geaendert" ? <span className="marker">{statusName[z.status]}</span> : statusName[z.status]}
+                      {z.status === "entfaellt" || z.status === "geaendert" ? <span className="marker">{statusName[z.status]}</span> : statusName[z.status]}
                     </td>
                     <td className="font-mono">
                       {z.nachfolger.length ? (

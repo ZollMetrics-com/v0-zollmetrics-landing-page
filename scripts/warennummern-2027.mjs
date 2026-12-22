@@ -224,6 +224,7 @@ const daten = {
     neu: neu.length,
     wiederverwendet: wiederverwendet.length,
   },
+  neu: neu.sort(),
   aenderungen: sortiert,
   gueltig: gueltig.sort(),
 }
