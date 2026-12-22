@@ -22,6 +22,7 @@ export function Footer() {
           <Link href="/speditionen" className="hover:underline">Für Speditionen</Link>
           <Link href="/wissen" className="hover:underline">Wissen</Link>
           <Link href="/wissen/checkliste-zollpruefung" className="hover:underline">Checkliste Zollprüfung</Link>
+          <Link href="/warennummern-check-2027" className="hover:underline">Warennummern-Check 2027</Link>
           <Link href="/#ueber-uns" className="hover:underline">Über uns</Link>
           <Link href="/kontakt" className="hover:underline">Kontakt</Link>
           <Link href="/#erstcheck" className="hover:underline">Erstcheck starten</Link>

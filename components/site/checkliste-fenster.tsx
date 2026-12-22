@@ -14,7 +14,15 @@ import { ChecklisteForm } from "./checkliste-form"
 const WARTEN_MS = 8000
 const RUHE_TAGE = 30
 const MERKER = "zm-checkliste-fenster"
-const OHNE_FENSTER = ["/wissen/checkliste-zollpruefung", "/kontakt", "/impressum", "/datenschutz", "/agb"]
+// Auf der Seite des Warennummern-Checks arbeitet der Besucher mit einem Werkzeug. Dort stört das Fenster.
+const OHNE_FENSTER = [
+  "/wissen/checkliste-zollpruefung",
+  "/warennummern-check-2027",
+  "/kontakt",
+  "/impressum",
+  "/datenschutz",
+  "/agb",
+]
 
 function schonGesehen(): boolean {
   try {

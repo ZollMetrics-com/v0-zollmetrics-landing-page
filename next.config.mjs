@@ -14,6 +14,13 @@ const nextConfig = {
       { source: "/zielgruppe", destination: "/#passt", permanent: false },
       { source: "/sicherheit", destination: "/#belege", permanent: false },
       { source: "/datenraum", destination: "/", permanent: false },
+      // Kurzadressen aus den Briefen. Die Kennung zeigt in der Auswertung, welcher Brief gewirkt hat.
+      {
+        source: "/b/i",
+        destination: "/warennummern-check-2027?utm_source=brief&utm_campaign=importeure",
+        permanent: false,
+      },
+      { source: "/b/s", destination: "/speditionen?utm_source=brief&utm_campaign=speditionen", permanent: false },
     ]
   },
 }

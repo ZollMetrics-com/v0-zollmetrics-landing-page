@@ -86,6 +86,13 @@ export default function Wissen() {
                 <span className="block font-bold" style={{ fontStretch: "88%" }}>Checkliste Zollprüfung</span>
                 <span className="mt-0.5 block text-[0.93rem]">Zwei Seiten als PDF, kostenlos per E-Mail</span>
               </Link>
+              <Link
+                href="/warennummern-check-2027"
+                className="mt-2 block border-l-[4px] border-petrol bg-petrol-tint px-4 py-3.5 hover:bg-petrol-line"
+              >
+                <span className="block font-bold" style={{ fontStretch: "88%" }}>Warennummern-Check 2027</span>
+                <span className="mt-0.5 block text-[0.93rem]">Prüfen, ob Ihre Nummern 2027 noch gelten</span>
+              </Link>
             </nav>
             <WissenSuche
               gruppen={gruppen.map((g) => ({
