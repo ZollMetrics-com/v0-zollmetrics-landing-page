@@ -36,7 +36,7 @@ function merken() {
   try { window.localStorage.setItem(MERKER, String(Date.now())) } catch { /* ohne Speicher erscheint es beim nächsten Besuch wieder */ }
 }
 
-export function ChecklisteFenster({ imCheck = false }: { imCheck?: boolean }) {
+export function ChecklisteFenster() {
   const pfad = usePathname()
   const dialog = useRef<HTMLDialogElement>(null)
 
@@ -58,9 +58,6 @@ export function ChecklisteFenster({ imCheck = false }: { imCheck?: boolean }) {
 
   const schliessen = () => dialog.current?.close()
 
-  // Beim Checker sitzt der Reiter im Seiteninhalt, damit er mobil keine Hinweise verdeckt.
-  if (imCheck !== (pfad === "/warennummern-check-2027")) return null
-
   // Der Reiter bleibt am Rand stehen, damit die Checkliste auch nach dem Schließen erreichbar ist.
   const reiter = !pfad.startsWith("/wissen/checkliste-zollpruefung")
 
@@ -70,7 +67,7 @@ export function ChecklisteFenster({ imCheck = false }: { imCheck?: boolean }) {
       <button
         type="button"
         onClick={() => { const d = dialog.current; if (d && !d.open) d.showModal() }}
-        className={`${imCheck ? "mt-6 lg:fixed lg:mt-0 lg:border-b-0" : "fixed border-b-0"} bottom-0 right-4 z-40 border border-ink/15 bg-marker px-4 py-2.5 text-[0.95rem] font-semibold text-ink shadow-lg hover:bg-marker-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:right-8 print:hidden`}
+        className="fixed bottom-0 right-4 z-40 border border-b-0 border-ink/15 bg-marker px-4 py-2.5 text-[0.95rem] font-semibold text-ink shadow-lg hover:bg-marker-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:right-8 print:hidden"
       >
         Checkliste Zollprüfung
       </button>

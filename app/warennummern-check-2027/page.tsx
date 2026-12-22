@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
-import { ChecklisteFenster } from "@/components/site/checkliste-fenster"
 import { WarennummernCheck } from "@/components/site/warennummern-check"
 import { Zollvergleich } from "@/components/site/zollvergleich"
 import { quellen } from "@/lib/quellen"
@@ -77,7 +76,6 @@ export default function Seite() {
 
         <section aria-label="Warennummern prüfen" className="wrap pb-16 lg:pb-24">
           <WarennummernCheck />
-          <ChecklisteFenster imCheck />
           <noscript>
             <p className="randnotiz mt-4 px-4 py-3">Für die Prüfung muss JavaScript in Ihrem Browser eingeschaltet sein.</p>
           </noscript>
